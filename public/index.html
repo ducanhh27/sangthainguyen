@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1D4ED8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Tra Cứu Công" />
+    <meta
+      name="description"
+      content="Tra cứu ngày công nhanh cho công nhân bằng họ tên và 3 số cuối điện thoại"
+    />
+    <title>Tra Cứu Công</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="header-inner">
+          <div class="brand">
+            <img src="/icon.svg" alt="" class="brand-icon" width="38" height="38" />
+            <div>
+              <h1 id="appTitle">Tra Cứu Công</h1>
+              <p id="appSubtitle" class="subtitle">Nhập họ tên và 3 số cuối SĐT để xem công</p>
+            </div>
+          </div>
+          <button
+            id="installBtn"
+            type="button"
+            class="btn-install hidden"
+            aria-label="Cài ứng dụng ra màn hình chính"
+          >
+            + Cài App
+          </button>
+        </div>
+      </header>
+
+      <main class="container">
+        <div id="demoBanner" class="demo-banner hidden" role="status">
+          <span>Đang chạy dữ liệu mẫu.</span>
+          <button id="trySampleBtn" type="button" class="demo-try-btn">
+            Thử: Nguyễn Văn A - 721
+          </button>
+        </div>
+
+        <section class="card search-card" aria-label="Biểu mẫu tra cứu công">
+          <form id="lookupForm" novalidate>
+            <div class="field-group">
+              <label for="nameInput" class="field-label">Họ và tên</label>
+              <input
+                id="nameInput"
+                name="name"
+                type="text"
+                class="field-input"
+                placeholder="Ví dụ: Nguyễn Văn A"
+                autocomplete="name"
+                autocapitalize="words"
+                spellcheck="false"
+                required
+              />
+              <p class="field-hint">Có thể gõ không dấu (vd: nguyen van a)</p>
+            </div>
+
+            <div id="phoneGroup" class="field-group">
+              <label for="phoneInput" class="field-label">3 số cuối điện thoại</label>
+              <input
+                id="phoneInput"
+                name="phone"
+                type="tel"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="3"
+                class="field-input phone-input"
+                placeholder="Ví dụ: 721"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-actions">
+              <button id="submitBtn" type="submit" class="btn-primary">
+                <span class="btn-label">Tra cứu công</span>
+                <span class="spinner hidden" aria-hidden="true"></span>
+              </button>
+              <button
+                id="resetBtn"
+                type="button"
+                class="btn-ghost hidden"
+                title="Xóa thông tin để tra người khác"
+              >
+                Đổi người khác
+              </button>
+            </div>
+          </form>
+
+          <div id="errorBox" class="alert-error hidden" role="alert"></div>
+          <div id="candidatesBox" class="candidates-box hidden" aria-label="Chọn đúng tên công nhân"></div>
+        </section>
+
+        <section id="resultSection" class="result-section hidden" aria-live="polite">
+          <div class="month-bar-wrap">
+            <div id="monthTabs" class="month-tabs" role="tablist" aria-label="Chọn tháng"></div>
+          </div>
+
+          <div class="card result-card">
+            <div class="result-hero">
+              <div class="worker-identity">
+                <span class="identity-label">Công nhân</span>
+                <h2 id="workerHeader" class="worker-name"></h2>
+                <p id="monthBadge" class="month-badge"></p>
+              </div>
+              <div class="total-box">
+                <span class="total-caption">Tổng công</span>
+                <div id="totalHeroValue" class="total-number">0</div>
+                <span id="daysCountLabel" class="days-count">0 ngày</span>
+              </div>
+            </div>
+
+            <div id="entriesContainer" class="entries-list"></div>
+
+            <div class="result-summary-row">
+              <span class="summary-label">Tổng:</span>
+              <span id="totalRowValue" class="summary-value">0 công</span>
+            </div>
+
+            <div id="extraHoursRow" class="result-extra-row hidden">
+              <span class="extra-label">Tiếng thêm:</span>
+              <span id="extraHoursValue" class="extra-value">0 tiếng</span>
+            </div>
+
+            <div class="result-footer">
+              <p id="updatedAtText" class="updated-text"></p>
+              <div class="result-actions">
+                <button id="refreshBtn" type="button" class="btn-secondary">
+                  Cập nhật mới
+                </button>
+                <button id="copyBtn" type="button" class="btn-secondary">
+                  Sao chép gửi Zalo
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <details class="pwa-tip">
+          <summary>Mẹo: Lưu ra màn hình điện thoại để mở nhanh như App</summary>
+          <div class="pwa-tip-body">
+            <p>
+              <strong>iPhone (Safari):</strong> Bấm nút <em>Chia sẻ</em> (ô vuông có mũi tên lên)
+              &rarr; chọn <strong>Thêm vào MH chính</strong>.
+            </p>
+            <p>
+              <strong>Android (Chrome):</strong> Bấm dấu <em>3 chấm</em> góc trên phải &rarr;
+              chọn <strong>Thêm vào màn hình chính</strong> (hoặc <em>Cài đặt ứng dụng</em>).
+            </p>
+          </div>
+        </details>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
